@@ -39,6 +39,7 @@ export default defineConfig({
               text: '配置',
               items: [
                 { text: '基础配置', link: '/zh/guide/configuration' },
+                { text: '文译（Wenyi）', link: '/zh/guide/wenyi' },
                 { text: '翻译选项', link: '/zh/guide/translation-options' },
                 { text: '额外参数', link: '/zh/guide/extra-params' },
                 { text: '包更新', link: '/zh/guide/package-update' }

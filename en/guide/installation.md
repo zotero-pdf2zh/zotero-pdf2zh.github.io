@@ -1,11 +1,11 @@
 # Installation Guide
 
-This guide applies to Zotero PDF2zh **v4.1.1** (including v4.1.0 features). Starting with v4.1.0, the Server source, Zotero plugin, and Python translation environment are maintained separately. Normal users do not need to choose exact `pdf2zh_next`, BabelDOC, or PyMuPDF versions manually.
+This guide applies to Zotero PDF2zh **v4.1.8**. Starting with v4.1.0, the Server source, Zotero plugin, and Python translation environment are maintained separately. Normal users do not need to choose exact `pdf2zh_next`, BabelDOC, or PyMuPDF versions manually.
 
 ::: tip Before You Begin
 Recommended:
 - **Python 3.12**
-- **Zotero 7 / 8 / 9 / 10**
+- **Zotero 7–11**
 - **uv** for new installations, or an existing conda setup
 :::
 
@@ -100,7 +100,7 @@ On the first real `pdf2zh_next` translation, the Server automatically:
 1. chooses the environment manager (uv for a fresh setup);
 2. probes PyPI, USTC, TUNA, Aliyun and optional custom indexes;
 3. finds or creates the canonical environment;
-4. installs a compatible `pdf2zh_next` (`>=2.9.0,<3.0.0`) and its dependencies in that environment;
+4. installs the configured engine baseline (pdf2zh_next 2.10.2, BabelDOC 0.7.1 and PyMuPDF 1.28.2 for Server 4.1.8);
 5. validates dependencies and DeepSeek V4 capability.
 
 If installation fails, retry later with `python update_packages.py`.
@@ -128,7 +128,7 @@ install in the current conda/uv environment
 → validation
 ```
 
-Staging / backup environments are no longer created. If you choose `N`, existing capabilities continue to work. DeepSeek V4 defaults to no thinking, so an older runtime can still translate. If you later enable thinking, the Server checks whether the runtime supports it before an API request.
+Staging / backup environments are no longer created. If you choose `N`, other supported capabilities continue to work. Both enabling and disabling DeepSeek V4 thinking require a capable runtime. The Server checks before an API request and asks you to update if the controls are unsupported.
 
 To retry later:
 
@@ -182,7 +182,7 @@ Steps:
 1. Zotero → **Tools → Add-ons**;
 2. drag the downloaded `.xpi` into the Add-ons window;
 3. restart Zotero after installation;
-4. open **Tools → PDF2zh Preferences**;
+4. open Zotero settings and select **Zotero PDF2zh**;
 5. keep the Python Server URL at `http://127.0.0.1:8890` unless you intentionally changed it.
 
 ## 10. Default Server Arguments
@@ -225,7 +225,7 @@ A Windows standalone `pdf2zh_next` executable can also be used:
 python server.py --enable_winexe=True --winexe_path="<path-to-pdf2zh.exe>"
 ```
 
-The standalone executable must be maintained separately. DeepSeek V4 thinking is only required when the user enables it; an old exe can still translate with thinking disabled.
+The standalone executable must be maintained separately. Both enabling and disabling DeepSeek V4 thinking require the executable to support the controls. An unsupported executable stops before an API call and shows an update message.
 
 ## Notes
 

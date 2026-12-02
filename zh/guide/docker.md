@@ -25,29 +25,14 @@ docker compose version
 
 ## 快速开始
 
-### 1. 下载并解压 docker.zip
+### 1. 获取部署源码
 
-**Windows (CMD):**
-
-```cmd
-mkdir zotero-pdf2zh_docker
-cd zotero-pdf2zh_docker
-
-curl -L -o docker.zip https://raw.githubusercontent.com/guaguastandup/zotero-pdf2zh/main/docker.zip
-powershell -Command "Expand-Archive -Path '.\docker.zip' -DestinationPath '.' -Force"
-cd docker
+```sh
+git clone https://github.com/guaguastandup/zotero-pdf2zh.git
+cd zotero-pdf2zh/docker
 ```
 
-**macOS / Linux:**
-
-```bash
-mkdir -p zotero-pdf2zh_docker
-cd zotero-pdf2zh_docker
-
-curl -L -o docker.zip https://raw.githubusercontent.com/guaguastandup/zotero-pdf2zh/main/docker.zip
-unzip -o docker.zip -d .
-cd docker
-```
+镜像默认使用当前仓库内的 `server/`，更新脚本随 `docker/` 一起提供。
 
 ### 2. 预拉取镜像
 
@@ -125,32 +110,15 @@ docker compose up -d --build
 
 ---
 
-## 镜像加速
+## 使用指定的 Server 包
 
-### 方法一：代理前缀
+镜像默认从本地源码构建。需要指定版本时，在 `docker/` 下的 `.env` 中设置：
 
-编辑 `docker-compose.yml`，在 `build.args` 下添加：
-
-```yaml
-GITHUB_PROXY_PREFIX: "https://ghproxy.net/"
+```dotenv
+ZOTERO_PDF2ZH_SERVER_FILE_DOWNLOAD_URL=https://github.com/guaguastandup/zotero-pdf2zh/releases/download/v4.1.8/server.zip
 ```
 
-### 方法二：jsDelivr CDN
-
-编辑 `docker-compose.yml`：
-
-```yaml
-SERVER_ZIP_URL: "https://cdn.jsdelivr.net/gh/guaguastandup/zotero-pdf2zh@main/server.zip"
-```
-
-重新构建：
-
-```bash
-docker compose build --no-cache
-docker compose up -d
-```
-
----
+可通过 `ZOTERO_PDF2ZH_GITHUB_PROXY_PREFIX` 指定 URL 代理前缀。
 
 ## 其他部署方式
 
@@ -163,3 +131,54 @@ docker compose up -d
 
 - [配置说明](/zh/guide/configuration) - 插件和服务配置
 - [常见问题](/zh/guide/faq/) - 遇到问题？
+
+## 主动更新（无需在容器中输入 y/n）
+
+在**宿主机**的 `docker` 目录执行，先等待正在进行的翻译完成。
+
+macOS / Linux：
+
+```sh
+sh update.sh          # 默认只更新 Server 镜像
+sh update.sh all      # 同时拉取 Compose 配置指定的翻译引擎镜像
+```
+
+Windows PowerShell：
+
+```powershell
+.\update.ps1
+.\update.ps1 all
+```
+
+脚本先检查 Compose 配置，再无缓存构建并拉取基础镜像，成功后重建
+`pdf2zh-server` 服务。不执行 `down -v` 或清理卷；已有 `config` 和 `translated`
+挂载保留。构建或引擎拉取失败时不重启现有服务。重建阶段会短暂中断服务，
+不是零停机更新。最后检查 `docker compose logs --tail=50 pdf2zh-server` 确认启动成功。
+
+脚本从当前检出的源码构建镜像。使用 Git 更新仓库后执行脚本即可部署该次修改。
+设置了明确的 Server ZIP 下载地址时，脚本会继续使用该地址。
+
+Docker 内不要运行 `python update_packages.py` 来替代镜像更新：该工具管理
+uv/Conda 环境，不负责重建 Docker 镜像。运行容器内直接改包也会在重建后丢失。
+
+### charset / Requests 版本诊断
+
+需要区分 `charset-normalizer` 与 `chardet`。2026-11-25 核对，前者最新为
+3.5.3，仍满足 Requests 的 `>=2,<4`；后者为 7.7.0，可能超出旧 Requests 的
+`>=3.0.2,<6` 检查范围。不能仅凭警告里同时出现 charset 就判断前者过高。
+
+使用实际报错环境自带的包查询命令。Docker 的 Server 和子引擎是不同容器，应在报错对应的镜像中检查：
+
+```sh
+docker compose exec -T pdf2zh-server python -m pip show requests charset-normalizer chardet
+# 子引擎请将镜像名换成实际配置值。
+docker run --rm --entrypoint python awwaawwa/pdfmathtranslate-next:latest -m pip show requests charset-normalizer chardet
+```
+
+源码安装的引擎版本约束在 `server/config/venv.json.example`，实际环境使用 `server/config/venv.json`。如需修正已确认的依赖组合，应通过该配置和现有环境管理流程处理。Docker 镜像的依赖由对应镜像构建配置管理。
+
+若镜像没有 pip，可用 Python 的 `importlib.metadata.version()` 查询。
+确认包名、Requests 版本及警告全文后再选择兼容组合，不盲目升级或降级。
+
+Server 统一更新策略：Docker 默认使用 `--update-mode=notify`，发现新版只在日志提示，不等待输入、不自动更新。
+普通源码用户也可选择 `notify`、`prompt` 或 `off`。旧参数 `--check_update=False` 优先关闭检查。
