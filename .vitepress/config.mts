@@ -31,6 +31,7 @@ export default defineConfig({
               text: '入门',
               items: [
                 { text: '安装指南', link: '/zh/guide/installation' },
+                { text: '让 Agent 帮你安装', link: '/zh/guide/agent-install' },
                 { text: 'Docker 部署', link: '/zh/guide/docker' },
                 { text: 'Homebrew 部署', link: '/zh/guide/homebrew' }
               ]

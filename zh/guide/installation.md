@@ -2,6 +2,8 @@
 
 本文档适用于 Zotero PDF2zh **v4.1.8**。v4.1.0 起，Server 源码、Zotero 插件和 Python 翻译环境分别维护：普通用户不需要手工决定 `pdf2zh_next`、BabelDOC、PyMuPDF 的具体版本。
 
+已有能操作本机的 AI Agent？打开[让 Agent 帮你安装](./agent-install.md)，把页面开头那句话发给它即可。
+
 ::: tip 开始之前
 建议准备：
 - **Python 3.12**（推荐）
