@@ -114,6 +114,8 @@ conda run --no-capture-output -n zotero-pdf2zh-server python server.py --env_too
 
 先看看用户平时从哪里启动。如果已有可用的桌面图标，就和用户一起点一次；如果每次都要敲命令，问一句“要把『启动 PDF2zh 服务』放到桌面吗？”用户同意后，由 Agent 创建并放好。远程 Server 由其他人维护时，可以为用户建一个“查看 PDF2zh 服务状态”的网页快捷方式，并说明谁负责启动。
 
+先检查安装目录是否带有 `Start-Server.cmd`（Windows）、`Start-Server.command`（macOS）或 `Start-Server.desktop`（Linux）。本地 uv 部署优先复用包内入口：请用户从原目录打开一次并在 Zotero 检查连接，再为这个入口创建 Windows 快捷方式、macOS 替身或 Linux 符号链接。如果 Zotero 使用自定义端口，将端口号写入同目录的 `launcher-port.txt`，确保下次双击也能连接，并按[安装指南](./installation.md)验证。旧包没有入口或已有 Conda、Docker、Homebrew 部署时，沿用下方对应的方法。
+
 **用这台电脑上已经跑通的方式制作。** 把启动脚本放在固定的 Server 安装目录，写入实际工作目录、工具的绝对路径、已验证的启动参数和端口。路径含空格时正确加引号。沿用用户的 uv、Conda 或 Docker Compose 部署。若 Homebrew 等已经在后台管理服务，沿用已有服务入口。启动图标不需要保存模型 API Key。
 
 | 系统 | Agent 交付给用户的入口 |
