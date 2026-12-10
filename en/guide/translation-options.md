@@ -1,6 +1,6 @@
 # Translation Options
 
-This page describes PDF operations in Zotero PDF2zh 4.1.8.
+This page describes PDF operations in Zotero PDF2zh 4.1.9.
 
 Select a paper item or PDF attachment in Zotero, then open the **PDF2zh** context menu.
 
@@ -132,3 +132,7 @@ v4.1.0 fixes batch accounting: a failed file is counted in `failed` instead of b
 - [Configuration](/en/guide/configuration)
 - [Installation](/en/guide/installation)
 - [Translation Environment Updates](/en/guide/package-update)
+
+## BabelDOC 0.7.1 compatibility
+
+For pdf2zh_next 2.10.2 with BabelDOC 0.7.1, reference-list preservation has a dedicated layout adapter and math compatibility supports selected fonts, variables and rule lines. Both remain experimental. Enhanced table hooks currently support only BabelDOC 0.6.2 and 0.6.4; 0.7.1 falls back to native processing, so the table options do not guarantee translated or enhanced tables. Do not remove the version guard or downgrade an environment solely for this feature. Start with experimental options disabled and compare a small sample before enabling them.

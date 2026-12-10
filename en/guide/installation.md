@@ -1,8 +1,8 @@
 # Installation Guide
 
-The **v4.1.8** release allows `pdf2zh_next>=2.9.0,<3.0.0`. The current `main` source also reports 4.1.8 and pins `pdf2zh_next 2.10.2 + BabelDOC 0.7.1 + PyMuPDF 1.28.2`. Run `python manage_packages.py status` in the Server directory to see the installed versions.
+**v4.1.9** is released and its default environment pins `pdf2zh_next 2.10.2 + BabelDOC 0.7.1 + PyMuPDF 1.28.2`. Run `python manage_packages.py status` in the Server directory to see the installed versions.
 
-This guide applies to Zotero PDF2zh **v4.1.8**. Starting with v4.1.0, the Server source, Zotero plugin, and Python translation environment are maintained separately. Normal users do not need to choose exact `pdf2zh_next`, BabelDOC, or PyMuPDF versions manually.
+This guide applies to Zotero PDF2zh **v4.1.9**. Starting with v4.1.0, the Server source, Zotero plugin, and Python translation environment are maintained separately. Normal users do not need to choose exact `pdf2zh_next`, BabelDOC, or PyMuPDF versions manually.
 
 ::: tip Before You Begin
 Recommended:
@@ -73,7 +73,7 @@ Existing conda users do not need to migrate to uv. The default `env_tool=auto` k
 
 If the extracted folder contains launchers, double-click `Start-Server.cmd` on Windows, `Start-Server.command` on macOS, or `Start-Server.desktop` on Linux. Keep the launcher beside `server.py`. For desktop access, create a Windows shortcut, a Finder alias, or a Linux symbolic link to the launcher. On Linux, allow launching if prompted, or run `sh ./Start-Server.command` in that folder.
 
-The launcher uses an existing uv or downloads it from Astral into the local `.launcher-tools` directory. It prepares Python 3.12 and the Server dependencies. Keep the terminal open, enter the displayed address in Zotero, and click **Check Connection**. The default is `http://127.0.0.1:8890`. A second launch recognizes an existing PDF2zh service on that port. If Zotero already uses a different port, create `launcher-port.txt` beside `server.py` and enter just that port number (for example, `8891`). Subsequent double-clicks will use that port.
+The launcher uses an existing uv, or downloads it from Astral into the local `.launcher-tools` directory. If Astral is unreachable, it downloads the official uv program from the fallback mirror uv.agentsmirror.com without changing the shell profile or the default package index. It prepares Python 3.12 and the Server dependencies. Keep the terminal open, enter the displayed address in Zotero, and click **Check Connection**. The default is `http://127.0.0.1:8890`. A second launch recognizes an existing PDF2zh service on that port. If Zotero already uses a different port, create `launcher-port.txt` beside `server.py` and enter just that port number (for example, `8891`). Subsequent double-clicks will use that port.
 
 The launcher first prepares the environment with the existing configuration. On failure, it automatically tries the Tsinghua, USTC, and official PyPI indexes, with no manual selection. Retries only apply to dependency preparation before startup; a Server failure does not restart the Server or change the translation API. Downloads of uv, the Python interpreter, and BabelDOC assets require separate troubleshooting.
 
@@ -251,3 +251,7 @@ The standalone executable must be maintained separately. Both enabling and disab
 - [Extra Parameters](/en/guide/extra-params)
 - [Translation Environment Updates](/en/guide/package-update)
 - [FAQ](/en/guide/faq/)
+
+### Local port discovery
+
+When the default port is occupied, Server tries ports 8890–8899, then an OS-assigned port recorded in `~/.zotero-pdf2zh/server-port.json`. Explicit ports are not changed. The plugin keeps a working configured address and only discovers alternatives before submission or during a connection check. Multiple matches require manual selection. Remote, HTTPS, credential-bearing and proxy-path addresses are not rewritten. If the discovery file is unreadable, pool scanning remains available; a port outside the pool must be entered manually. Running tasks are not moved between Servers.
