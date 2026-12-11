@@ -2,7 +2,7 @@
 
 把下面这句话复制给能操作你电脑的 AI Agent：
 
-> 请先读官方指南 https://zotero-pdf2zh.github.io/zh/guide/agent-install.html ，帮我安装或排查 Zotero PDF2zh。本地新装优先使用完整解压目录里的 Start-Server.cmd（Windows）、Start-Server.command（macOS）或 Start-Server.desktop（Linux），不要另造启动脚本；核对自动发现的地址与实际 Server 一致。请按指南六步走：准备环境、对齐端口、选服务和翻译选项、让我点一次翻译、观察首次资源下载、打开译文验收。已有报错时从第一个未通过的环节查项目 README；改过启动方式后，请核实新进程已接手端口，再让我重试。只用官方发布包和文档支持的设置，不开启调试模式，不修改 Server 或翻译引擎源码。请带我亲手检查连接、翻译一页、打开正常译文。帮我按阅读习惯选设置、选免费服务或自己的 API，Key 由我输入。本地部署请帮我做好并验证下次能双击启动的图标。
+> 请先读官方指南 https://zotero-pdf2zh.github.io/zh/guide/agent-install.html ，帮我安装或排查 Zotero PDF2zh。本地新装优先使用完整解压目录里的 Start-Server-Windows.cmd（Windows）、Start-Server-macOS.command（macOS）或 Start-Server-Linux.desktop（Linux），不要另造启动脚本；核对自动发现的地址与实际 Server 一致。请按指南六步走：准备环境、对齐端口、选服务和翻译选项、让我点一次翻译、观察首次资源下载、打开译文验收。已有报错时从第一个未通过的环节查项目 README；改过启动方式后，请核实新进程已接手端口，再让我重试。只用官方发布包和文档支持的设置，不开启调试模式，不修改 Server 或翻译引擎源码。请带我亲手检查连接、翻译一页、打开正常译文。帮我按阅读习惯选设置、选免费服务或自己的 API，Key 由我输入。本地部署请帮我做好并验证下次能双击启动的图标。
 
 ## Agent 的基本流程
 
@@ -45,7 +45,7 @@ GitHub 的 Server 下载失败时可用 [Gitee 备用下载](https://gitee.com/g
 
 ### 启动本地 Server
 
-**默认入口是发布包自带的启动器。** Windows 双击 `Start-Server.cmd`，macOS 双击 `Start-Server.command`，Linux 使用 `Start-Server.desktop`（必要时允许执行），或在该目录运行 `sh ./Start-Server.command`。先完整解压，不移动单独的启动文件。让用户从此入口启动一次，保持终端打开，并核对日志中的监听地址。依赖失败时启动器自动尝试镜像；这不代表 uv 本身、Python 或 BabelDOC assets 的下载都有镜像保障。
+**默认入口是发布包自带的启动器。** Windows 双击 `Start-Server-Windows.cmd`，macOS 双击 `Start-Server-macOS.command`，Linux 使用 `Start-Server-Linux.desktop`（必要时允许执行），或在该目录运行 `sh ./Start-Server-macOS.command`。先完整解压，不移动单独的启动文件。让用户从此入口启动一次，保持终端打开，并核对日志中的监听地址。依赖失败时启动器自动尝试镜像；这不代表 uv 本身、Python 或 BabelDOC assets 的下载都有镜像保障。
 
 仅当旧包没有启动器，或用户已有可用的 Conda 等部署时，才用下面的手动方法。在上一步确定的目录中运行，按已有工具选一种方式。使用默认的本机监听地址。若改了端口，在启动命令的 `server.py` 后追加 `--port=实际端口`。
 
@@ -117,7 +117,7 @@ conda run --no-capture-output -n zotero-pdf2zh-server python server.py --env_too
 
 先看看用户平时从哪里启动。如果已有可用的桌面图标，就和用户一起点一次；如果每次都要敲命令，问一句“要把『启动 PDF2zh 服务』放到桌面吗？”用户同意后，由 Agent 创建并放好。远程 Server 由其他人维护时，可以为用户建一个“查看 PDF2zh 服务状态”的网页快捷方式，并说明谁负责启动。
 
-先检查安装目录是否带有 `Start-Server.cmd`（Windows）、`Start-Server.command`（macOS）或 `Start-Server.desktop`（Linux）。本地 uv 部署优先复用包内入口：请用户从原目录打开一次并在 Zotero 检查连接，再为这个入口创建 Windows 快捷方式、macOS 替身或 Linux 符号链接。如果 Zotero 使用自定义端口，将端口号写入同目录的 `launcher-port.txt`，确保下次双击也能连接，并按[安装指南](./installation.md)验证。旧包没有入口或已有 Conda、Docker、Homebrew 部署时，沿用下方对应的方法。
+先检查安装目录是否带有 `Start-Server-Windows.cmd`（Windows）、`Start-Server-macOS.command`（macOS）或 `Start-Server-Linux.desktop`（Linux）。本地 uv 部署优先复用包内入口：请用户从原目录打开一次并在 Zotero 检查连接，再为这个入口创建 Windows 快捷方式、macOS 替身或 Linux 符号链接。如果 Zotero 使用自定义端口，将端口号写入同目录的 `launcher-port.txt`，确保下次双击也能连接，并按[安装指南](./installation.md)验证。旧包没有入口或已有 Conda、Docker、Homebrew 部署时，沿用下方对应的方法。
 
 **用这台电脑上已经跑通的方式制作。** 把启动脚本放在固定的 Server 安装目录，写入实际工作目录、工具的绝对路径、已验证的启动参数和端口。路径含空格时正确加引号。沿用用户的 uv、Conda 或 Docker Compose 部署。若 Homebrew 等已经在后台管理服务，沿用已有服务入口。启动图标不需要保存模型 API Key。
 
@@ -160,3 +160,9 @@ conda run --no-capture-output -n zotero-pdf2zh-server python server.py --env_too
 | 显示完成但找不到译文、布局不对、裁剪操作被拒 | 核对任务结果、勾选的输出、原条目下附件和实际输入类型。改语言或模型后重译要回到原文 PDF。 | [翻译选项](./translation-options.md) · [插件功能 FAQ](./faq/plugin-features.md) |
 
 仍不能定位时，用错误关键词在[项目 Issues](https://github.com/guaguastandup/zotero-pdf2zh/issues)查同版本报告。为用户整理最短复现步骤、期望与实际结果、已经验证的环节，以及对应时段的脱敏日志。由用户决定是否提交。[反馈所需信息](./faq/asking-questions.md)
+
+### 4.2.0：复制失败任务日志
+
+失败时优先在 Server 网页的任务卡片或历史记录旁点击「复制本次脱敏日志」。导出包括任务 ID、时间、配置摘要、保留的引擎日志、退出码和输出检查记录。自检报告也会附上最近失败任务的日志，并过滤正常网页请求。
+
+任务日志最多保留最近 160 行，可能不含任务开头或终端全部输出；重启或超出保留范围后会明确提示原始日志不可用。此时按任务时间提供 `server/logs/server.log` 的对应片段，不要把不同任务的错误拼成一个原因。无需开启 debug。分享前仍请检查个人信息。
