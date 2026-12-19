@@ -1,6 +1,6 @@
 # 让 AI Agent 帮你安装、更新或排查 Zotero PDF2zh
 
-> **给用户的说明**：将下方提示词复制发送给能操作本机的 AI Agent（如 Claude Code、Codex、Cursor、Antigravity 等）。
+> **给用户的说明**：将下方提示词复制发送给能操作本机的 AI Agent。**优先推荐使用免费开源、人人可直接下载安装的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)**（[官方下载页](https://github.com/deepseek-ai/deepseek-harness/releases)）；如果电脑上已有 Claude Code、Codex、Cursor、Antigravity 等工具，也可直接发送。
 > **给 AI Agent 的说明**：本页是**单页自包含操作手册**，已完整收录所有官方下载地址、启动/更新命令、API 服务参数与常见报错的排查方法。请直接按本页执行，**无需爬取或查阅其他文档页**。
 
 ```text
